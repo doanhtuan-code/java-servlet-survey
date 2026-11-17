@@ -1,4 +1,6 @@
-<!doctype html>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<!DOCTYPE html>
 <html>
     <head>
         <meta charset="utf-8">
@@ -11,16 +13,16 @@
         <p>Here is the information that you entered:</p>
 
         <label>Email:</label>
-        <span>${survey.user.email}</span><br>
+        <span>${user.email}</span><br>
 
         <label>First Name:</label>
-        <span>${survey.user.firstName}</span><br>
+        <span>${user.firstName}</span><br>
 
         <label>Last Name:</label>
-        <span>${survey.user.lastName}</span><br>
+        <span>${user.lastName}</span><br>
 
         <label>Date of Birth:</label>
-        <span>${survey.user.birthDate}</span><br>
+        <span>${user.birthDate}</span><br>
 
         <label>Heard From:</label>
         <span>${survey.heardFrom}</span><br>
@@ -31,8 +33,11 @@
         <label>Announcements:</label>
         <span>${survey.emailAnnouncements}</span><br>
 
-        <label>Contact Via:</label>
-        <span>${survey.contactVia}</span><br>
+        <%-- Bước 8: Chỉ render dòng Contact Via nếu người dùng muốn nhận updates --%>
+        <c:if test="${survey.wantsUpdates == 'Yes'}">
+            <label>Contact Via:</label>
+            <span>${survey.contactVia}</span><br>
+        </c:if>
 
         <p>To enter another survey, click on the Back 
         button in your browser or the Return button shown 
