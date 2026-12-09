@@ -9,7 +9,6 @@ import jakarta.servlet.annotation.WebServlet;
 
 import murach.business.User;
 import murach.business.Survey;
-import murach.data.SurveyDB;
 
 @WebServlet("/survey")
 public class SurveyServlet extends HttpServlet {
@@ -66,13 +65,6 @@ public class SurveyServlet extends HttpServlet {
             // Tạo các đối tượng Entity
             User user = new User(firstName, lastName, email, birthDate);
             Survey survey = new Survey(user, heardFrom, wantsUpdates, emailAnnouncements, contactVia);
-
-            // Lưu dữ liệu vào CSDL PostgreSQL thông qua JPA
-            try {
-                SurveyDB.insert(survey);
-            } catch (Exception e) {
-                System.err.println("Cảnh báo: Không thể kết nối hoặc ghi vào DB: " + e.getMessage());
-            }
 
             // Lưu đối tượng vào request scope để hiển thị sang JSP
             request.setAttribute("user", user);
